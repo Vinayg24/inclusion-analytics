@@ -1,0 +1,5 @@
+employee_id,department,gender,ethnicity,tenure,job_level,salary,promoted_flag,attrited_flag,hire_date
+EMP001,Engineering,Female,Asian,4.5,Senior Engineer,125000,true,false,2019-06-15
+EMP001,Marketing,Male,White,2.0,Marketing Associate,75000,false,false,2022-01-10
+EMP003,Finance,Female,Asian,3.0,Analyst,85000,false,false,2021-03-12
+

@@ -1,0 +1,108 @@
+{
+  "model_name": "Inclusion Analytics Attrition Risk Predictor",
+  "version": "1.0.0",
+  "task": "binary_classification",
+  "target": "Attrition",
+  "target_mapping": {
+    "No": 0,
+    "Yes": 1
+  },
+  "created_at": "2026-11-14T18:19:48.634991+00:00",
+  "random_seed": 42,
+  "frameworks": {
+    "python": "3.12.4",
+    "scikit_learn": "1.7.0",
+    "xgboost": "3.4.1",
+    "joblib": "1.5.1"
+  },
+  "data_provenance": {
+    "source": "IBM HR Analytics Employee Attrition (Kaggle/Watson)",
+    "sha256": "a5c31e38bd7fafc9bc333884eb181b06b41b8e5e488e8f7ccb27199fb3be7659",
+    "total_records": 1470,
+    "train_records": 1028,
+    "val_records": 221,
+    "test_records": 221,
+    "base_rate": 0.16122448979591836
+  },
+  "operating_parameters": {
+    "default_threshold": 0.5,
+    "selected_threshold": 0.2,
+    "calibration_method": "sigmoid",
+    "risk_bands": {
+      "low": "< 0.30",
+      "medium": "0.30 - 0.55",
+      "high": ">= 0.55"
+    }
+  },
+  "features": {
+    "count": 27,
+    "raw_features": [
+      "BusinessTravel",
+      "DailyRate",
+      "Department",
+      "DistanceFromHome",
+      "Education",
+      "EducationField",
+      "EnvironmentSatisfaction",
+      "HourlyRate",
+      "JobInvolvement",
+      "JobLevel",
+      "JobRole",
+      "JobSatisfaction",
+      "MonthlyIncome",
+      "MonthlyRate",
+      "NumCompaniesWorked",
+      "OverTime",
+      "PercentSalaryHike",
+      "PerformanceRating",
+      "RelationshipSatisfaction",
+      "StockOptionLevel",
+      "TotalWorkingYears",
+      "TrainingTimesLastYear",
+      "WorkLifeBalance",
+      "YearsAtCompany",
+      "YearsInCurrentRole",
+      "YearsSinceLastPromotion",
+      "YearsWithCurrManager"
+    ],
+    "protected_attributes_excluded": [
+      "Gender",
+      "Age",
+      "MaritalStatus",
+      "Over18"
+    ],
+    "top_permutation_features": [
+      "OverTime",
+      "StockOptionLevel",
+      "EnvironmentSatisfaction",
+      "NumCompaniesWorked",
+      "YearsWithCurrManager",
+      "JobRole",
+      "MonthlyIncome",
+      "TotalWorkingYears"
+    ]
+  },
+  "test_metrics_operating": {
+    "accuracy": 0.7873303167420814,
+    "precision": 0.40350877192982454,
+    "recall": 0.6388888888888888,
+    "f1": 0.4946236559139785,
+    "roc_auc": 0.8115615615615616,
+    "pr_auc": 0.5769050112574665,
+    "brier_score": 0.10236023756785663,
+    "confusion_matrix": {
+      "tp": 23,
+      "fp": 34,
+      "tn": 151,
+      "fn": 13
+    }
+  },
+  "cv_metrics_mean": {
+    "accuracy": 0.8443618280843003,
+    "precision": 0.514400871459695,
+    "recall": 0.4424242424242424,
+    "f1": 0.4706122339384636,
+    "roc_auc": 0.7952592194291347,
+    "pr_auc": 0.5289956160444481
+  }
+}

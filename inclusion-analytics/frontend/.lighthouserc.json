@@ -1,0 +1,43 @@
+{
+  "ci": {
+    "collect": {
+      "startServerCommand": "npm run start",
+      "startServerReadyPattern": "ready on",
+      "url": [
+        "http://localhost:3000/",
+        "http://localhost:3000/login",
+        "http://localhost:3000/dashboard",
+        "http://localhost:3000/analytics",
+        "http://localhost:3000/alerts"
+      ],
+      "numberOfRuns": 3
+    },
+    "assert": {
+      "assertions": {
+        "categories:performance": ["error", { "minScore": 0.85 }],
+        "categories:accessibility": ["error", { "minScore": 0.95 }],
+        "largest-contentful-paint": ["error", { "maxNumericValue": 2500 }],
+        "cumulative-layout-shift": ["error", { "maxNumericValue": 0.1 }],
+        "total-blocking-time": ["error", { "maxNumericValue": 250 }],
+        "first-contentful-paint": ["error", { "maxNumericValue": 1500 }]
+      },
+      "budgets": [
+        {
+          "path": "/*",
+          "resourceSizes": [
+            { "resourceType": "script", "budget": 350 },
+            { "resourceType": "stylesheet", "budget": 100 },
+            { "resourceType": "total", "budget": 800 }
+          ],
+          "resourceCounts": [
+            { "resourceType": "third-party", "budget": 0 }
+          ]
+        }
+      ]
+    },
+    "upload": {
+      "target": "temporary-public-storage"
+    }
+  }
+}
+

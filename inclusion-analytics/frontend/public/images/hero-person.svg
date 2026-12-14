@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" fill="none">
+  <defs>
+    <linearGradient id="bodyGrad" x1="400" y1="350" x2="400" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1B3A5A" />
+      <stop offset="60%" stop-color="#0E2338" />
+      <stop offset="100%" stop-color="#071524" />
+    </linearGradient>
+    <linearGradient id="skinGrad" x1="400" y1="120" x2="400" y2="350" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E5B892" />
+      <stop offset="100%" stop-color="#C6936A" />
+    </linearGradient>
+    <linearGradient id="hairGrad" x1="400" y1="80" x2="400" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2D1C16" />
+      <stop offset="100%" stop-color="#190F0C" />
+    </linearGradient>
+    <linearGradient id="glassGrad" x1="330" y1="190" x2="470" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5E500" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#07518A" stop-opacity="0.3" />
+    </linearGradient>
+    <filter id="subtleGlow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="16" stdDeviation="24" flood-color="#000" flood-opacity="0.4" />
+    </filter>
+  </defs>
+
+  <g filter="url(#subtleGlow)">
+    <!-- Shoulders & Coat -->
+    <path d="M180 1000 C 190 700, 240 480, 310 420 C 340 395, 360 380, 400 380 C 440 380, 460 395, 490 420 C 560 480, 610 700, 620 1000 Z" fill="url(#bodyGrad)" />
+    
+    <!-- Lapels / Shirt -->
+    <path d="M370 420 L400 520 L430 420 L420 380 L380 380 Z" fill="#FFF0D5" />
+    <path d="M388 430 L400 560 L412 430 Z" fill="#07518A" />
+
+    <!-- Neck -->
+    <path d="M360 330 C 360 380, 440 380, 440 330 L435 280 L365 280 Z" fill="url(#skinGrad)" />
+
+    <!-- Head & Face -->
+    <ellipse cx="400" cy="230" rx="90" ry="115" fill="url(#skinGrad)" />
+
+    <!-- Hair -->
+    <path d="M305 210 C 300 120, 360 70, 400 70 C 440 70, 500 120, 495 210 C 485 140, 450 110, 400 110 C 350 110, 315 140, 305 210 Z" fill="url(#hairGrad)" />
+
+    <!-- Eyeglasses (Electric Yellow Signature Rim) -->
+    <rect x="335" y="195" width="55" height="38" rx="8" fill="none" stroke="url(#glassGrad)" stroke-width="4.5" />
+    <rect x="410" y="195" width="55" height="38" rx="8" fill="none" stroke="url(#glassGrad)" stroke-width="4.5" />
+    <line x1="390" y1="210" x2="410" y2="210" stroke="#F5E500" stroke-width="4.5" stroke-linecap="round" />
+    <line x1="315" y1="205" x2="335" y2="205" stroke="#F5E500" stroke-width="3.5" stroke-linecap="round" />
+    <line x1="465" y1="205" x2="485" y2="205" stroke="#F5E500" stroke-width="3.5" stroke-linecap="round" />
+
+    <!-- Subtle smile -->
+    <path d="M375 290 Q 400 305 425 290" fill="none" stroke="#683B20" stroke-width="3.5" stroke-linecap="round" />
+  </g>
+</svg>
+

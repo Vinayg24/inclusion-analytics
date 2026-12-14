@@ -1,0 +1,66 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# Environment
+.env
+*.env
+!.env.example
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Docker
+*.log
+
+# Alembic (never commit auto-generated __pycache__)
+backend/alembic/versions/__pycache__/
+
+# Node / Frontend
+node_modules/
+.next/
+frontend/.env.local
+frontend/dist/
+frontend/build/
+
+# ML artefacts
+ml/*.pkl
+ml/*.joblib
+ml/models/
+ml/__pycache__/
+
+# Misc
+*.tmp
+*.bak
+Thumbs.db
+
+# Public & External Survey / Reference Data (never commit raw files)
+data/
+data/raw/
+data/processed/
+ml/data/
+!backend/tests/fixtures/*.csv
+
+

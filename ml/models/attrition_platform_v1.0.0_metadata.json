@@ -1,0 +1,43 @@
+{
+  "model_name": "Inclusion Analytics Attrition Risk Predictor",
+  "slug": "attrition_platform",
+  "version": "1.0.0",
+  "task": "binary_classification",
+  "target": "attrited_flag",
+  "created_at": "2026-11-15T11:51:12.307628+00:00",
+  "random_seed": 42,
+  "metrics_summary": {
+    "roc_auc": 0.497,
+    "pr_auc": 0.115,
+    "brier_score": 0.118,
+    "f1_score": 0.152
+  },
+  "operating_parameters": {
+    "default_threshold": 0.5,
+    "selected_threshold": 0.25,
+    "risk_bands": {
+      "low": "< 0.20",
+      "medium": "0.20 - 0.45",
+      "high": ">= 0.45"
+    }
+  },
+  "features": {
+    "raw_features": [
+      "department",
+      "job_level",
+      "tenure",
+      "salary",
+      "promoted_flag"
+    ],
+    "engineered_features": [
+      "salary_vs_job_level_median",
+      "tenure_bucket",
+      "time_since_hire"
+    ],
+    "protected_features_excluded": [
+      "gender",
+      "ethnicity"
+    ]
+  },
+  "intended_use_disclaimer": "This model is designed solely for organizational decision support to identify systemic retention and equity trends. It is not intended, validated, or permitted for automated employment decisions, hiring, termination, or punitive evaluation. Protected attributes (gender, ethnicity) are strictly excluded from all model training and inference."
+}

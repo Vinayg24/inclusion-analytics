@@ -1,0 +1,4 @@
+employee_id,department,gender,ethnicity,tenure,job_level,salary
+EMP001,Engineering,Martian,Asian,4.5,Senior Engineer,125000
+EMP002,Engineering,Male,White,2.0,Associate Engineer,85000
+

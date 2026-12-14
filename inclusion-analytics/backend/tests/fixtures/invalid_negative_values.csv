@@ -1,0 +1,4 @@
+employee_id,department,gender,ethnicity,tenure,job_level,salary,promoted_flag,attrited_flag,hire_date
+EMP001,Engineering,Female,Asian,-3.5,Senior Engineer,-50000,true,false,2019-06-15
+EMP002,Engineering,Male,White,2.0,Associate Engineer,85000,false,false,2022-01-10
+

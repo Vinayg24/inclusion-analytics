@@ -1,0 +1,95 @@
+name: "Stack Overflow Annual Developer Survey"
+version: "2026"
+source_repo: "https://github.com/StackExchange/Survey"
+portal_url: "https://survey.stackoverflow.co/2026"
+licence: "Open Database License (ODbL) 1.0"
+licence_url: "https://opendatacommons.org/licenses/odbl/1-0/"
+contents_licence: "Database Contents License (DbCL) 1.0"
+contents_licence_url: "https://opendatacommons.org/licenses/dbcl/1-0/"
+attribution_text: "Data is published under the Open Database License (ODbL) 1.0; individual cell contents are published under the Database Contents License (DbCL) 1.0. Data source: Stack Exchange Inc. (survey.stackoverflow.co)."
+
+raw_files:
+  results_csv: "survey_results_public.csv"
+  schema_csv: "survey_results_schema.csv"
+  download_url: "https://media.githubusercontent.com/media/StackExchange/Survey/main/packages/archive/2026/survey_results_public.csv"
+  schema_url: "https://media.githubusercontent.com/media/StackExchange/Survey/main/packages/archive/2026/survey_results_schema.csv"
+
+default_filters:
+  country: "United States of America"
+  min_salary_usd: 15000.0
+  max_salary_usd: 1000000.0
+  winsorize: true
+  winsorize_percentiles: [1.0, 99.0]
+
+column_mappings:
+  response_id: "ResponseId"
+  country: "Country"
+  role: "DevType"
+  experience_years: "WorkExp"
+  annual_salary_usd: "ConvertedCompYearly"
+  gender: "Gender"
+  ethnicity: "Ethnicity"
+
+label_vocabulary:
+  department: "Role"
+  tenure: "Experience"
+
+capabilities:
+  can_calculate_pay_gap: true
+  can_calculate_representation: true
+  can_calculate_promotion: false
+  can_calculate_attrition: false
+  can_run_ml: false
+  can_calculate_decomposition: true
+
+role_family_mapping:
+  "Developer, full-stack": "Software Engineering"
+  "Developer, back-end": "Software Engineering"
+  "Developer, front-end": "Software Engineering"
+  "Developer, desktop or enterprise applications": "Software Engineering"
+  "Developer, mobile": "Software Engineering"
+  "Developer, embedded applications or devices": "Software Engineering"
+  "Developer, game or graphics": "Software Engineering"
+  "Software engineer": "Software Engineering"
+  "Data scientist or machine learning specialist": "Data & AI"
+  "Data engineer": "Data & AI"
+  "Data or business analyst": "Data & AI"
+  "Applied scientist": "Data & AI"
+  "Research & Development": "Data & AI"
+  "DevOps specialist": "Platform & Infrastructure"
+  "Cloud infrastructure engineer": "Platform & Infrastructure"
+  "System administrator": "Platform & Infrastructure"
+  "Site reliability engineer": "Platform & Infrastructure"
+  "Security professional": "Cybersecurity"
+  "Engineering manager": "Management & Leadership"
+  "Senior executive (C-Suite, VP, etc.)": "Management & Leadership"
+  "Product manager": "Product Management"
+  "Project manager": "Product Management"
+  "Academic researcher": "Research & Education"
+  "Educator": "Research & Education"
+  "Student": "Research & Education"
+  "Designer": "Product & Design"
+  "Marketing or sales professional": "Business Operations"
+
+experience_band_mapping:
+  junior:
+    min: 0.0
+    max: 2.0
+    label: "Junior"
+  mid:
+    min: 3.0
+    max: 5.0
+    label: "Mid-Level"
+  senior:
+    min: 6.0
+    max: 10.0
+    label: "Senior"
+  lead:
+    min: 11.0
+    max: 15.0
+    label: "Lead / Staff"
+  principal:
+    min: 16.0
+    max: 100.0
+    label: "Principal / Executive"
+

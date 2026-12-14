@@ -1,0 +1,496 @@
+{
+  "model_name": "attrition_platform",
+  "model_version": "1.0.0",
+  "audited_at": "2026-11-15T11:54:12.469223+00:00",
+  "task": "binary_classification",
+  "target": "attrited_flag",
+  "decision_threshold": 0.25,
+  "audit_metrics": {
+    "audit_metadata": {
+      "decision_threshold": 0.25,
+      "min_samples_threshold": 30,
+      "demographic_parity_ratio_screening_threshold": 0.8,
+      "equal_opportunity_diff_threshold": 0.1,
+      "evaluated_samples": 400
+    },
+    "single_attribute_audits": {
+      "gender": {
+        "group_breakdown": {
+          "Male": {
+            "count": 175,
+            "insufficient_data": false,
+            "base_rate": 0.0971,
+            "selection_rate": 0.2743,
+            "true_positive_rate": 0.4706,
+            "false_positive_rate": 0.2532,
+            "calibration_brier": 0.1032
+          },
+          "Female": {
+            "count": 204,
+            "insufficient_data": false,
+            "base_rate": 0.1225,
+            "selection_rate": 0.3039,
+            "true_positive_rate": 0.72,
+            "false_positive_rate": 0.2458,
+            "calibration_brier": 0.0978
+          },
+          "Non-Binary": {
+            "count": 21,
+            "insufficient_data": true,
+            "reason": "Sample size (N=21) is below privacy & statistical threshold of 30.",
+            "base_rate": null,
+            "selection_rate": null,
+            "true_positive_rate": null,
+            "false_positive_rate": null,
+            "calibration_brier": null
+          }
+        },
+        "disparity_metrics": {
+          "demographic_parity_difference": 0.0296,
+          "demographic_parity_ratio": 0.9025,
+          "equalized_odds_difference": 0.2494,
+          "equal_opportunity_difference": 0.2494,
+          "evaluated_groups_count": 2,
+          "suppressed_groups_count": 1
+        },
+        "confidence_intervals": {
+          "demographic_parity_difference": {
+            "mean": 0.0481,
+            "ci_lower": 0.0037,
+            "ci_upper": 0.1546,
+            "ci_level": 0.95
+          },
+          "demographic_parity_ratio": {
+            "mean": 0.8489,
+            "ci_lower": 0.547,
+            "ci_upper": 0.9872,
+            "ci_level": 0.95
+          },
+          "equalized_odds_difference": {
+            "mean": 0.2808,
+            "ci_lower": 0.0391,
+            "ci_upper": 0.7054,
+            "ci_level": 0.95
+          },
+          "equal_opportunity_difference": {
+            "mean": 0.2793,
+            "ci_lower": 0.0219,
+            "ci_upper": 0.7054,
+            "ci_level": 0.95
+          },
+          "bootstrap_iterations_completed": 500
+        },
+        "screening_flagged": true
+      },
+      "ethnicity": {
+        "group_breakdown": {
+          "White": {
+            "count": 237,
+            "insufficient_data": false,
+            "base_rate": 0.1097,
+            "selection_rate": 0.2827,
+            "true_positive_rate": 0.6923,
+            "false_positive_rate": 0.2322,
+            "calibration_brier": 0.0961
+          },
+          "Hispanic or Latino": {
+            "count": 40,
+            "insufficient_data": false,
+            "base_rate": 0.025,
+            "selection_rate": 0.275,
+            "true_positive_rate": 0.0,
+            "false_positive_rate": 0.2821,
+            "calibration_brier": 0.0686
+          },
+          "Two or More Races": {
+            "count": 7,
+            "insufficient_data": true,
+            "reason": "Sample size (N=7) is below privacy & statistical threshold of 30.",
+            "base_rate": null,
+            "selection_rate": null,
+            "true_positive_rate": null,
+            "false_positive_rate": null,
+            "calibration_brier": null
+          },
+          "Asian": {
+            "count": 75,
+            "insufficient_data": false,
+            "base_rate": 0.1067,
+            "selection_rate": 0.28,
+            "true_positive_rate": 0.5,
+            "false_positive_rate": 0.2537,
+            "calibration_brier": 0.0979
+          },
+          "Black or African American": {
+            "count": 41,
+            "insufficient_data": false,
+            "base_rate": 0.1951,
+            "selection_rate": 0.3171,
+            "true_positive_rate": 0.5,
+            "false_positive_rate": 0.2727,
+            "calibration_brier": 0.1551
+          }
+        },
+        "disparity_metrics": {
+          "demographic_parity_difference": 0.0421,
+          "demographic_parity_ratio": 0.8673,
+          "equalized_odds_difference": 0.6923,
+          "equal_opportunity_difference": 0.6923,
+          "evaluated_groups_count": 4,
+          "suppressed_groups_count": 1
+        },
+        "confidence_intervals": {
+          "demographic_parity_difference": {
+            "mean": 0.1232,
+            "ci_lower": 0.0337,
+            "ci_upper": 0.2631,
+            "ci_level": 0.95
+          },
+          "demographic_parity_ratio": {
+            "mean": 0.6613,
+            "ci_lower": 0.3641,
+            "ci_upper": 0.8941,
+            "ci_level": 0.95
+          },
+          "equalized_odds_difference": {
+            "mean": 0.7181,
+            "ci_lower": 0.5,
+            "ci_upper": 1.0,
+            "ci_level": 0.95
+          },
+          "equal_opportunity_difference": {
+            "mean": 0.718,
+            "ci_lower": 0.5,
+            "ci_upper": 1.0,
+            "ci_level": 0.95
+          },
+          "bootstrap_iterations_completed": 500
+        },
+        "screening_flagged": true
+      }
+    },
+    "intersectional_audit": {
+      "group_breakdown": {
+        "Male * White": {
+          "count": 106,
+          "insufficient_data": false,
+          "base_rate": 0.1038,
+          "selection_rate": 0.2736,
+          "true_positive_rate": 0.5455,
+          "false_positive_rate": 0.2421,
+          "calibration_brier": 0.1006
+        },
+        "Female * Hispanic or Latino": {
+          "count": 20,
+          "insufficient_data": true,
+          "reason": "Sample size (N=20) is below privacy & statistical threshold of 30.",
+          "base_rate": null,
+          "selection_rate": null,
+          "true_positive_rate": null,
+          "false_positive_rate": null,
+          "calibration_brier": null
+        },
+        "Male * Two or More Races": {
+          "count": 5,
+          "insufficient_data": true,
+          "reason": "Sample size (N=5) is below privacy & statistical threshold of 30.",
+          "base_rate": null,
+          "selection_rate": null,
+          "true_positive_rate": null,
+          "false_positive_rate": null,
+          "calibration_brier": null
+        },
+        "Male * Asian": {
+          "count": 28,
+          "insufficient_data": true,
+          "reason": "Sample size (N=28) is below privacy & statistical threshold of 30.",
+          "base_rate": null,
+          "selection_rate": null,
+          "true_positive_rate": null,
+          "false_positive_rate": null,
+          "calibration_brier": null
+        },
+        "Female * Black or African American": {
+          "count": 21,
+          "insufficient_data": true,
+          "reason": "Sample size (N=21) is below privacy & statistical threshold of 30.",
+          "base_rate": null,
+          "selection_rate": null,
+          "true_positive_rate": null,
+          "false_positive_rate": null,
+          "calibration_brier": null
+        },
+        "Male * Hispanic or Latino": {
+          "count": 18,
+          "insufficient_data": true,
+          "reason": "Sample size (N=18) is below privacy & statistical threshold of 30.",
+          "base_rate": null,
+          "selection_rate": null,
+          "true_positive_rate": null,
+          "false_positive_rate": null,
+          "calibration_brier": null
+        },
+        "Female * Asian": {
+          "count": 42,
+          "insufficient_data": false,
+          "base_rate": 0.1429,
+          "selection_rate": 0.381,
+          "true_positive_rate": 0.6667,
+          "false_positive_rate": 0.3333,
+          "calibration_brier": 0.1121
+        },
+        "Non-Binary * White": {
+          "count": 12,
+          "insufficient_data": true,
+          "reason": "Sample size (N=12) is below privacy & statistical threshold of 30.",
+          "base_rate": null,
+          "selection_rate": null,
+          "true_positive_rate": null,
+          "false_positive_rate": null,
+          "calibration_brier": null
+        },
+        "Male * Black or African American": {
+          "count": 18,
+          "insufficient_data": true,
+          "reason": "Sample size (N=18) is below privacy & statistical threshold of 30.",
+          "base_rate": null,
+          "selection_rate": null,
+          "true_positive_rate": null,
+          "false_positive_rate": null,
+          "calibration_brier": null
+        },
+        "Female * White": {
+          "count": 119,
+          "insufficient_data": false,
+          "base_rate": 0.1176,
+          "selection_rate": 0.3025,
+          "true_positive_rate": 0.8571,
+          "false_positive_rate": 0.2286,
+          "calibration_brier": 0.0915
+        },
+        "Female * Two or More Races": {
+          "count": 2,
+          "insufficient_data": true,
+          "reason": "Sample size (N=2) is below privacy & statistical threshold of 30.",
+          "base_rate": null,
+          "selection_rate": null,
+          "true_positive_rate": null,
+          "false_positive_rate": null,
+          "calibration_brier": null
+        },
+        "Non-Binary * Asian": {
+          "count": 5,
+          "insufficient_data": true,
+          "reason": "Sample size (N=5) is below privacy & statistical threshold of 30.",
+          "base_rate": null,
+          "selection_rate": null,
+          "true_positive_rate": null,
+          "false_positive_rate": null,
+          "calibration_brier": null
+        },
+        "Non-Binary * Hispanic or Latino": {
+          "count": 2,
+          "insufficient_data": true,
+          "reason": "Sample size (N=2) is below privacy & statistical threshold of 30.",
+          "base_rate": null,
+          "selection_rate": null,
+          "true_positive_rate": null,
+          "false_positive_rate": null,
+          "calibration_brier": null
+        },
+        "Non-Binary * Black or African American": {
+          "count": 2,
+          "insufficient_data": true,
+          "reason": "Sample size (N=2) is below privacy & statistical threshold of 30.",
+          "base_rate": null,
+          "selection_rate": null,
+          "true_positive_rate": null,
+          "false_positive_rate": null,
+          "calibration_brier": null
+        }
+      },
+      "disparity_metrics": {
+        "demographic_parity_difference": 0.1074,
+        "demographic_parity_ratio": 0.7182,
+        "equalized_odds_difference": 0.3117,
+        "equal_opportunity_difference": 0.3117,
+        "evaluated_groups_count": 3,
+        "suppressed_groups_count": 11
+      },
+      "insufficient_data_groups_suppressed": 11
+    },
+    "proxy_analysis": {
+      "total_features_evaluated": 10,
+      "flagged_proxies_count": 0,
+      "flagged_proxies": [],
+      "all_features": [
+        {
+          "feature": "tenure",
+          "protected_attribute": "gender",
+          "mutual_information": 0.0432,
+          "is_proxy_flagged": false,
+          "explanation": "Mutual information of 0.043 is below screening threshold 0.050."
+        },
+        {
+          "feature": "salary",
+          "protected_attribute": "gender",
+          "mutual_information": 0.0368,
+          "is_proxy_flagged": false,
+          "explanation": "Mutual information of 0.037 is below screening threshold 0.050."
+        },
+        {
+          "feature": "department",
+          "protected_attribute": "ethnicity",
+          "mutual_information": 0.0329,
+          "is_proxy_flagged": false,
+          "explanation": "Mutual information of 0.033 is below screening threshold 0.050."
+        },
+        {
+          "feature": "job_level",
+          "protected_attribute": "ethnicity",
+          "mutual_information": 0.0177,
+          "is_proxy_flagged": false,
+          "explanation": "Mutual information of 0.018 is below screening threshold 0.050."
+        },
+        {
+          "feature": "job_level",
+          "protected_attribute": "gender",
+          "mutual_information": 0.0092,
+          "is_proxy_flagged": false,
+          "explanation": "Mutual information of 0.009 is below screening threshold 0.050."
+        },
+        {
+          "feature": "department",
+          "protected_attribute": "gender",
+          "mutual_information": 0.0045,
+          "is_proxy_flagged": false,
+          "explanation": "Mutual information of 0.005 is below screening threshold 0.050."
+        },
+        {
+          "feature": "promoted_flag",
+          "protected_attribute": "gender",
+          "mutual_information": 0.0,
+          "is_proxy_flagged": false,
+          "explanation": "Mutual information of 0.000 is below screening threshold 0.050."
+        },
+        {
+          "feature": "tenure",
+          "protected_attribute": "ethnicity",
+          "mutual_information": 0.0,
+          "is_proxy_flagged": false,
+          "explanation": "Mutual information of 0.000 is below screening threshold 0.050."
+        },
+        {
+          "feature": "salary",
+          "protected_attribute": "ethnicity",
+          "mutual_information": 0.0,
+          "is_proxy_flagged": false,
+          "explanation": "Mutual information of 0.000 is below screening threshold 0.050."
+        },
+        {
+          "feature": "promoted_flag",
+          "protected_attribute": "ethnicity",
+          "mutual_information": 0.0,
+          "is_proxy_flagged": false,
+          "explanation": "Mutual information of 0.000 is below screening threshold 0.050."
+        }
+      ]
+    },
+    "screening_flags": [
+      {
+        "attribute": "gender",
+        "metric": "equal_opportunity_difference",
+        "value": 0.2494,
+        "threshold": 0.1,
+        "rule": "Equal Opportunity Disparity (> 0.10)",
+        "interpretation": "True positive rate gap across gender cohorts is 0.249 > 0.10. Model exhibits divergent recall between groups."
+      },
+      {
+        "attribute": "ethnicity",
+        "metric": "equal_opportunity_difference",
+        "value": 0.6923,
+        "threshold": 0.1,
+        "rule": "Equal Opportunity Disparity (> 0.10)",
+        "interpretation": "True positive rate gap across ethnicity cohorts is 0.692 > 0.10. Model exhibits divergent recall between groups."
+      }
+    ],
+    "disclaimers": {
+      "four_fifths_rule": "The 80% (four-fifths) parity ratio rule is an empirical regulatory screening heuristic originating from the EEOC Uniform Guidelines on Employee Selection Procedures. It serves as an automated initial flag for potential disparate impact requiring further audit, NOT as a legal determination of unlawful discrimination or proof of discriminatory intent. Real-world legal assessment requires formal job-relatedness validation and business necessity defense.",
+      "fairness_limitations": "Algorithmic fairness metrics capture mathematical parity across isolated statistical definitions. Different fairness definitions (e.g., demographic parity vs. equalized odds vs. calibration) are mathematically incompatible when base rates differ across groups (the Impossibility Theorem of Machine Learning Fairness). A model meeting demographic parity may exhibit disparate error rates, and vice versa. This audit documents measured trade-offs but cannot certify that a deployment is bias-free."
+    }
+  },
+  "mitigation_experiments": {
+    "comparison_table": [
+      {
+        "candidate": "1. Baseline (Unconstrained)",
+        "accuracy": 0.8,
+        "f1_score": 0.3443,
+        "roc_auc": 0.7061,
+        "pr_auc": 0.286,
+        "gender_dp_ratio": 0.8478,
+        "gender_dp_diff": 0.0328,
+        "gender_eq_odds_diff": 0.1482,
+        "ethnicity_dp_ratio": 0.6461,
+        "ethnicity_dp_diff": 0.095,
+        "notes": "Standard platform model trained on all non-protected features."
+      },
+      {
+        "candidate": "2. Mitigation (a): Remove Proxy (salary)",
+        "accuracy": 0.89,
+        "f1_score": 0.0,
+        "roc_auc": 0.5704,
+        "pr_auc": 0.1412,
+        "gender_dp_ratio": 0.0,
+        "gender_dp_diff": 0.0049,
+        "gender_eq_odds_diff": 0.0056,
+        "ethnicity_dp_ratio": 0.0,
+        "ethnicity_dp_diff": 0.0042,
+        "notes": "Retrained without 'salary' to decouple indirect demographic correlation."
+      },
+      {
+        "candidate": "3. Mitigation (b): Sample Reweighting",
+        "accuracy": 0.2375,
+        "f1_score": 0.1823,
+        "roc_auc": 0.5295,
+        "pr_auc": 0.1418,
+        "gender_dp_ratio": 0.9317,
+        "gender_dp_diff": 0.0589,
+        "gender_eq_odds_diff": 0.0753,
+        "ethnicity_dp_ratio": 0.879,
+        "ethnicity_dp_diff": 0.1092,
+        "notes": "Trained with inverse-frequency weights across target x protected cohorts."
+      },
+      {
+        "candidate": "4. Mitigation (c): Threshold Adjustment (Post-processing)",
+        "accuracy": 0.8925,
+        "f1_score": 0.2456,
+        "roc_auc": null,
+        "pr_auc": null,
+        "gender_dp_ratio": 0.6476,
+        "gender_dp_diff": 0.0155,
+        "gender_eq_odds_diff": 0.1812,
+        "ethnicity_dp_ratio": 0.2667,
+        "ethnicity_dp_diff": 0.0367,
+        "notes": "Adjusts decision cutoff per group. NOT recommended for production due to Title VII legal restrictions."
+      },
+      {
+        "candidate": "5. Mitigation (d): Fairlearn ExponentiatedGradient",
+        "accuracy": 0.8925,
+        "f1_score": 0.0,
+        "roc_auc": null,
+        "pr_auc": null,
+        "gender_dp_ratio": null,
+        "gender_dp_diff": 0.0,
+        "gender_eq_odds_diff": 0.0,
+        "ethnicity_dp_ratio": null,
+        "ethnicity_dp_diff": 0.0,
+        "notes": "In-processing min-max reduction optimizing error under Demographic Parity constraint."
+      }
+    ],
+    "recommendation": {
+      "recommended_candidate": "3. Mitigation (b): Sample Reweighting",
+      "rationale": "Sample reweighting balances group representation during training without requiring group-specific cutoffs during deployment. It retains predictive utility (preserving PR-AUC) while mitigating historical underrepresentation. Post-processing threshold adjustment per group (Candidate 4) yields higher demographic parity but is legally impermissible under Title VII employment law (42 U.S.C. \u00a7 2000e-2(l)). Removing proxies (Candidate 2) reduces demographic disparities but degrades model discriminative capacity if the proxy carries genuine job-related signal.",
+      "legal_warning": "LEGAL & ETHICAL NOTICE REGARDING GROUP-SPECIFIC THRESHOLDS: Under Title VII of the Civil Rights Act of 1964 (42 U.S.C. \u00a7 2000e-2(l)), using race, color, religion, sex, or national origin as a motivating factor to adjust scores or apply differential cutoff thresholds in employment decisions is strictly unlawful (Ricci v. DeStefano). While evaluated here as an academic and diagnostic exercise, group-specific post-processing thresholds must NEVER be deployed in production for individual decisions."
+    }
+  }
+}

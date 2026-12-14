@@ -1,0 +1,65 @@
+# Environment & Secrets
+.env
+.env.*
+*.env
+!.env.example
+!.env.local.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+credentials/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node / Next.js / Playwright
+node_modules/
+.next/
+.swc/
+dist/
+build/
+tsconfig.tsbuildinfo
+playwright-report/
+test-results/
+blob-report/
+
+# Database, Logs & Generated Storage
+*.db
+*.sqlite
+*.sqlite3
+*.log
+storage/
+
+# Raw Datasets & Trained Binary Weights (Keep metadata JSONs & test fixture CSVs)
+data/
+ml/data/
+ml/models/*.joblib
+ml/models/*.pkl
+inclusion-analytics/data/
+inclusion-analytics/ml/data/
+inclusion-analytics/ml/models/*.joblib
+inclusion-analytics/ml/models/*.pkl
+
+# Agent & Tool Scratch Metadata
+.agent/
+.agents/
+.playwright-mcp/
+skills-lock.json
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

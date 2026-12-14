@@ -1,0 +1,43 @@
+{
+  "model_name": "attrition_platform",
+  "model_version": "1.0.0",
+  "items": [
+    {
+      "feature": "salary_vs_job_level_median",
+      "label": "Salary vs Job-Level Median",
+      "importance": 0.209,
+      "direction_hint": "Lower relative compensation is associated with higher turnover risk."
+    },
+    {
+      "feature": "tenure",
+      "label": "Organizational Tenure",
+      "importance": 0.195,
+      "direction_hint": "Early tenure (< 1.5 yrs) and stagnant tenure without promotion correlate with elevated attrition risk."
+    },
+    {
+      "feature": "salary",
+      "label": "Base Salary",
+      "importance": 0.147,
+      "direction_hint": "Absolute compensation level within departmental bands."
+    },
+    {
+      "feature": "department_Sales",
+      "label": "Department Sales",
+      "importance": 0.089,
+      "direction_hint": "Associated with turnover risk propensity."
+    },
+    {
+      "feature": "promoted_flag",
+      "label": "Recent Promotion Status",
+      "importance": 0.067,
+      "direction_hint": "Absence of recent promotion over extended tenure correlates with higher turnover propensity."
+    },
+    {
+      "feature": "department_Finance",
+      "label": "Department Finance",
+      "importance": 0.052,
+      "direction_hint": "Associated with turnover risk propensity."
+    }
+  ],
+  "disclaimer": "Feature importance represents mean absolute SHAP values across institutional validation datasets. Values indicate relative predictive reliance and do not imply direct personal causality."
+}

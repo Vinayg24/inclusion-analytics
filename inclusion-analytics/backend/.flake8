@@ -1,0 +1,15 @@
+[flake8]
+max-line-length = 100
+extend-ignore = E203, W503, F401, F403
+exclude =
+    .git,
+    __pycache__,
+    alembic/versions,
+    .venv,
+    venv,
+    env,
+    build,
+    dist
+per-file-ignores =
+    __init__.py: F401
+

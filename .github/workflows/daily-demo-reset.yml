@@ -1,0 +1,36 @@
+name: Daily Public Demo Reset
+
+on:
+  schedule:
+    # Runs daily at 03:00 UTC to clear demo sessions, lockouts, and re-seed synthetic data
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+jobs:
+  reset-demo:
+    name: Trigger Scheduled Demo Environment Reset
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Reset Remote Demo Instance (If configured)
+        env:
+          DEMO_RESET_WEBHOOK_URL: ${{ secrets.DEMO_RESET_WEBHOOK_URL }}
+          DEMO_RESET_TOKEN: ${{ secrets.DEMO_RESET_TOKEN }}
+        run: |
+          if [ -n "$DEMO_RESET_WEBHOOK_URL" ]; then
+            curl -fsS -X POST "$DEMO_RESET_WEBHOOK_URL" \
+              -H "Authorization: Bearer $DEMO_RESET_TOKEN"
+            echo "Remote demo reset webhook triggered."
+          else
+            echo "DEMO_RESET_WEBHOOK_URL not configured; showing local verification step."
+          fi
+
+      - name: Verify Idempotent Local Reset Script
+        run: |
+          python3 -m pip install --upgrade pip
+          pip install -r inclusion-analytics/backend/requirements.txt
+          cd inclusion-analytics/backend
+          ENVIRONMENT=development DATABASE_URL="sqlite+aiosqlite:///./demo_ci_reset.db" SECRET_KEY="$(python3 -c 'import secrets; print(secrets.token_hex(32))')" python ../../scripts/reset_demo.py
+          rm -f demo_ci_reset.db

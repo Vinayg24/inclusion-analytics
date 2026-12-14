@@ -1,0 +1,204 @@
+{
+  "docs/api-contract.md": [
+    {
+      "rule": "ISO Certification (Unverified standard claim)",
+      "line": 0,
+      "reason": "Technical reference to ISO-8601 timestamp string format standard, not an institutional organizational certification."
+    }
+  ],
+  "docs/architecture.md": [
+    {
+      "rule": "guaranteed (Unqualified guarantee)",
+      "line": 114,
+      "reason": "Mathematical property of Shapley values (TreeSHAP additive efficiency axiom), not a commercial or legal warranty."
+    }
+  ],
+  "docs/audit-report.md": [
+    {
+      "rule": "anonymous (Misleading claim; data is pseudonymised)",
+      "line": 120,
+      "reason": "Test case identifier verifying 401 Unauthorized for unauthenticated HTTP requests (RFC 7235), not a workforce data classification claim."
+    },
+    {
+      "rule": "GDPR (Unqualified legal compliance claim)",
+      "line": 60,
+      "reason": "Summary table row title for Sprint 5 compliance checklists and legal review templates."
+    },
+    {
+      "rule": "DPDP (Unqualified legal compliance claim)",
+      "line": 60,
+      "reason": "Summary table row title for Sprint 5 compliance checklists and legal review templates."
+    }
+  ],
+  "docs/backlog-traceability.md": [
+    {
+      "rule": "SOC-2 (Unverified certification claim)",
+      "line": 31,
+      "reason": "Scope boundary justification explaining that enterprise OAuth connectors require institutional vendor SOC-2 accreditation."
+    },
+    {
+      "rule": "GDPR (Unqualified legal compliance claim)",
+      "line": 137,
+      "reason": "Requirements mapping table reference to Sprint 5 legal review checklists."
+    },
+    {
+      "rule": "DPDP (Unqualified legal compliance claim)",
+      "line": 137,
+      "reason": "Requirements mapping table reference to Sprint 5 legal review checklists."
+    }
+  ],
+  "docs/limitations.md": [
+    {
+      "rule": "unbiased (Impossible statistical fairness claim)",
+      "line": 19,
+      "reason": "Negative disclosure explicitly warning that the platform cannot claim to be unbiased or universally fair."
+    }
+  ],
+  "docs/ml-data-notes.md": [
+    {
+      "rule": "GDPR (Unqualified legal compliance claim)",
+      "line": 65,
+      "reason": "Citation of regulatory framework for legal review scoping, not a claim of certification or compliance."
+    }
+  ],
+  "docs/submission/presentation-outline.md": [
+    {
+      "rule": "GDPR (Unqualified legal compliance claim)",
+      "line": 31,
+      "reason": "Problem statement bullet noting statutory compliance obligations under GDPR."
+    },
+    {
+      "rule": "DPDP (Unqualified legal compliance claim)",
+      "line": 31,
+      "reason": "Problem statement bullet noting statutory compliance obligations under DPDP."
+    }
+  ],
+  "docs/submission/report-outline.md": [
+    {
+      "rule": "DPDP (Unqualified legal compliance claim)",
+      "line": 47,
+      "reason": "Academic literature review citation of the Digital Personal Data Protection Act, 2023."
+    },
+    {
+      "rule": "GDPR (Unqualified legal compliance claim)",
+      "line": 48,
+      "reason": "Academic literature review citation of the EU General Data Protection Regulation."
+    }
+  ],
+  "docs/submission/viva-qa.md": [
+    {
+      "rule": "DPDP (Unqualified legal compliance claim)",
+      "line": 30,
+      "reason": "Viva examination question heading regarding data subject rights."
+    },
+    {
+      "rule": "GDPR (Unqualified legal compliance claim)",
+      "line": 30,
+      "reason": "Viva examination question heading regarding data subject rights."
+    },
+    {
+      "rule": "certified (Unverified certification assertion)",
+      "line": 94,
+      "reason": "Viva examination question heading: 'Is your model certified bias-free?'"
+    },
+    {
+      "rule": "bias-free (Impossible statistical fairness claim)",
+      "line": 0,
+      "reason": "Negative disclosure explicitly answering that no machine learning model can ever be certified bias-free."
+    }
+  ],
+  "inclusion-analytics/frontend/src/app/audit-log/page.tsx": [
+    {
+      "rule": "anonymous (Misleading claim; data is pseudonymised)",
+      "line": 664,
+      "reason": "Fallback UI label for unauthenticated automated system events, not a workforce demographic data claim."
+    }
+  ],
+  "inclusion-analytics/frontend/src/app/upload/page.tsx": [
+    {
+      "rule": "ISO Certification (Unverified standard claim)",
+      "line": 127,
+      "reason": "User CSV schema instruction specifying ISO 8601 calendar date format (YYYY-MM-DD)."
+    }
+  ],
+  "inclusion-analytics/frontend/src/components/upload/consent-modal.tsx": [
+    {
+      "rule": "anonymous (Misleading claim; data is pseudonymised)",
+      "line": 127,
+      "reason": "Explicit negative notice clarifying that pseudonymised data is NOT anonymous and remains subject to organizational access controls."
+    }
+  ],
+  "inclusion-analytics/frontend/src/lib/privacy-constants.ts": [
+    {
+      "rule": "anonymised (Misleading claim; data is pseudonymised)",
+      "line": 44,
+      "reason": "Pre-upload consent declaration text stating data has been pseudonymised or anonymised as agreed with institution."
+    }
+  ],
+  "inclusion-analytics/frontend/src/lib/retention-conversations.ts": [
+    {
+      "rule": "anonymous (Misleading claim; data is pseudonymised)",
+      "line": 88,
+      "reason": "HR operational suggestion to conduct separate anonymous departmental climate feedback surveys."
+    }
+  ],
+  "inclusion-analytics/backend/app/core/totp.py": [
+    {
+      "rule": "compliant (Unqualified compliance assertion)",
+      "line": 5,
+      "reason": "Technical protocol adherence to RFC 6238 time-based one-time password standard for authenticator apps."
+    }
+  ],
+  "inclusion-analytics/backend/app/routers/audit_log.py": [
+    {
+      "rule": "ISO Certification (Unverified standard claim)",
+      "line": 65,
+      "reason": "FastAPI Query parameter description documenting ISO-8601 datetime format."
+    },
+    {
+      "rule": "ISO Certification (Unverified standard claim)",
+      "line": 66,
+      "reason": "FastAPI Query parameter description documenting ISO-8601 datetime format."
+    }
+  ],
+  "inclusion-analytics/backend/app/schemas/privacy.py": [
+    {
+      "rule": "anonymised (Misleading claim; data is pseudonymised)",
+      "line": 33,
+      "reason": "Backend validation error text requiring administrator consent confirmation."
+    }
+  ],
+  "inclusion-analytics/backend/app/services/privacy_service.py": [
+    {
+      "rule": "anonymised (Misleading claim; data is pseudonymised)",
+      "line": 63,
+      "reason": "Active consent notice text recorded in audit logs."
+    },
+    {
+      "rule": "anonymized (Misleading claim; data is pseudonymised)",
+      "line": 508,
+      "reason": "Internal code comment describing non-personal cryptographic hash tombstone record upon institutional purge."
+    }
+  ],
+  "inclusion-analytics/backend/app/utils/parsers.py": [
+    {
+      "rule": "ISO Certification (Unverified standard claim)",
+      "line": 35,
+      "reason": "Encoding list specifying latin1 / iso-8859-1 character set parsing."
+    }
+  ],
+  "ml/src/contract.py": [
+    {
+      "rule": "guaranteed (Unqualified guarantee)",
+      "line": 179,
+      "reason": "Mathematical local accuracy / efficiency property of Shapley values in margin space."
+    }
+  ],
+  "ml/src/fairness.py": [
+    {
+      "rule": "bias-free (Impossible statistical fairness claim)",
+      "line": 53,
+      "reason": "Explicit negative disclaimer warning that machine learning deployment cannot be certified bias-free."
+    }
+  ]
+}

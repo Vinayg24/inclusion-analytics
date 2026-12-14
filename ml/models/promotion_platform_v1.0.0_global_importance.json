@@ -1,0 +1,43 @@
+{
+  "model_name": "promotion_platform",
+  "model_version": "1.0.0",
+  "items": [
+    {
+      "feature": "tenure",
+      "label": "Tenure",
+      "importance": 0.4964,
+      "direction_hint": "Associated with promotional advancement likelihood."
+    },
+    {
+      "feature": "department",
+      "label": "Department",
+      "importance": 0.2568,
+      "direction_hint": "Associated with promotional advancement likelihood."
+    },
+    {
+      "feature": "salary_vs_job_level_median",
+      "label": "Salary Vs Job Level Median",
+      "importance": 0.2269,
+      "direction_hint": "Associated with promotional advancement likelihood."
+    },
+    {
+      "feature": "salary",
+      "label": "Salary",
+      "importance": 0.15,
+      "direction_hint": "Associated with promotional advancement likelihood."
+    },
+    {
+      "feature": "time_since_hire",
+      "label": "Time Since Hire",
+      "importance": 0.0518,
+      "direction_hint": "Associated with promotional advancement likelihood."
+    },
+    {
+      "feature": "job",
+      "label": "Job",
+      "importance": 0.0252,
+      "direction_hint": "Associated with promotional advancement likelihood."
+    }
+  ],
+  "disclaimer": "Feature importance represents mean absolute SHAP values across institutional validation datasets. Values indicate relative predictive reliance and do not imply individual causality."
+}
