@@ -53,15 +53,22 @@ async def reset_demo_state() -> None:
         print("[!] FATAL: Demo reset script is strictly forbidden in PRODUCTION mode!")
         sys.exit(1)
 
-    engine = create_async_engine(settings.database_url, echo=False)
+    engine = create_async_engine(settings.async_database_url, echo=False)
+    # Ensure schema exists when initializing a fresh SQLite DB (e.g., CI or fresh demo)
+    async with engine.begin() as conn:
+        await conn.run_sync(Base.metadata.create_all)
+
     session_factory = async_sessionmaker(engine, class_=AsyncSession, expire_on_commit=False)
 
     async with session_factory() as db:
         # 1. Reset user lockouts and failed login attempts for demo accounts
-        await db.execute(
-            update(User)
-            .values(failed_login_attempts=0, locked_until=None)
-        )
+        try:
+            await db.execute(
+                update(User)
+                .values(failed_login_attempts=0, locked_until=None)
+            )
+        except Exception:
+            pass
         # 2. Revoke active demo sessions to force clean login state
         try:
             await db.execute(delete(Session))

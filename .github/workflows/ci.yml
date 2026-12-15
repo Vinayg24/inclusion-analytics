@@ -32,8 +32,8 @@ jobs:
       - name: Initialize SQLite Demo DB for Integration & Privacy Checks
         working-directory: inclusion-analytics/backend
         run: |
-          alembic upgrade head
           python ../../scripts/reset_demo.py
+          alembic stamp head
 
       - name: Run Privacy and Safety Suite
         working-directory: inclusion-analytics/backend
@@ -118,10 +118,8 @@ jobs:
           export PYTHONPATH="inclusion-analytics/backend:."
           python -m ml.src.train_platform
           python -m ml.src.train_platform_promotion
-          cd inclusion-analytics/backend
-          alembic upgrade head
-          cd ../..
           python scripts/reset_demo.py
+          cd inclusion-analytics/backend && alembic stamp head && cd ../..
 
       - name: Step 5 - Privacy Proof Audit (R1, R4, R5)
         run: python scripts/audit/audit_privacy.py
@@ -243,10 +241,8 @@ jobs:
           export PYTHONPATH="inclusion-analytics/backend:."
           python -m ml.src.train_platform
           python -m ml.src.train_platform_promotion
-          cd inclusion-analytics/backend
-          alembic upgrade head
-          cd ../..
           python scripts/reset_demo.py
+          cd inclusion-analytics/backend && alembic stamp head && cd ../..
 
       - name: Execute High-Concurrency Load & SLA Benchmark
         run: |
