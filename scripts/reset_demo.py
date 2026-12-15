@@ -57,6 +57,21 @@ async def reset_demo_state() -> None:
     # Ensure schema exists when initializing a fresh SQLite DB (e.g., CI or fresh demo)
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
+        if "sqlite" in settings.database_url:
+            await conn.execute(text("""
+                CREATE TRIGGER IF NOT EXISTS trg_audit_log_no_update
+                BEFORE UPDATE ON audit_log
+                BEGIN
+                    SELECT RAISE(ABORT, 'audit_log is append-only: updates are prohibited');
+                END;
+            """))
+            await conn.execute(text("""
+                CREATE TRIGGER IF NOT EXISTS trg_audit_log_no_delete
+                BEFORE DELETE ON audit_log
+                BEGIN
+                    SELECT RAISE(ABORT, 'audit_log is append-only: deletes are prohibited');
+                END;
+            """))
 
     session_factory = async_sessionmaker(engine, class_=AsyncSession, expire_on_commit=False)
 

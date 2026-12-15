@@ -87,7 +87,7 @@ async def _seed_with_session(session: AsyncSession) -> None:
         demo_tenant = (await session.execute(stmt)).scalar_one_or_none()
         if demo_tenant is None:
             demo_tenant = Tenant(
-                id=uuid.uuid4(),
+                id=uuid.UUID("b1fd9fc1-b794-4469-a634-01442ce95042"),
                 name="Demo University",
                 domain="demo.com",
             )
@@ -102,7 +102,7 @@ async def _seed_with_session(session: AsyncSession) -> None:
         other_tenant = (await session.execute(stmt)).scalar_one_or_none()
         if other_tenant is None:
             other_tenant = Tenant(
-                id=uuid.uuid4(),
+                id=uuid.UUID("b2b5369e-bf87-4043-ad31-33b1808748a5"),
                 name="Other Institute",
                 domain="other.edu",
             )
@@ -114,16 +114,16 @@ async def _seed_with_session(session: AsyncSession) -> None:
 
         # ── 3. Users ──────────────────────────────────────────────────────
         users_to_seed = [
-            ("admin@demo.com", DEMO_ADMIN_PASSWORD, "admin", demo_tenant.id),
-            ("viewer@demo.com", DEMO_VIEWER_PASSWORD, "viewer", demo_tenant.id),
-            ("admin@other.edu", OTHER_ADMIN_PASSWORD, "admin", other_tenant.id),
+            ("admin@demo.com", DEMO_ADMIN_PASSWORD, "admin", demo_tenant.id, uuid.UUID("c2026272-3f23-491b-8414-52036e2145f4")),
+            ("viewer@demo.com", DEMO_VIEWER_PASSWORD, "viewer", demo_tenant.id, uuid.UUID("11fc7d73-c5b3-4a00-aea4-369e1babffe6")),
+            ("admin@other.edu", OTHER_ADMIN_PASSWORD, "admin", other_tenant.id, uuid.UUID("fc58e9fc-26fe-4297-859c-17174614f4b8")),
         ]
-        for email, plain_pw, r_name, t_id in users_to_seed:
+        for email, plain_pw, r_name, t_id, fixed_uid in users_to_seed:
             stmt = select(User).where(User.email == email)
             user = (await session.execute(stmt)).scalar_one_or_none()
             if user is None:
                 user = User(
-                    id=uuid.uuid4(),
+                    id=fixed_uid,
                     email=email,
                     password_hash=pwd_ctx.hash(plain_pw),
                     role_id=role_map[r_name].id,
@@ -273,6 +273,22 @@ async def _seed_with_session(session: AsyncSession) -> None:
             print(f"[*] Found existing demo dataset: {demo_dataset.id}")
 
         await session.commit()
+
+        # Recompute core metrics (with bootstrap CIs) if missing for seeded demo dataset
+        from app.models.metric import MetricRepresentation
+        from app.services.metrics_service import recompute_metrics
+        rep_count_stmt = select(func.count()).select_from(MetricRepresentation).where(
+            MetricRepresentation.tenant_id == demo_tenant.id,
+            MetricRepresentation.dataset_id == demo_dataset.id,
+        )
+        existing_metrics = (await session.execute(rep_count_stmt)).scalar() or 0
+        if existing_metrics == 0:
+            recomp_res = await recompute_metrics(
+                tenant_id=demo_tenant.id,
+                dataset_id=demo_dataset.id,
+                db=session,
+            )
+            print(f"[+] Successfully computed demo metrics ({recomp_res}).")
 
         # Seed ModelRegistry
         stmt_reg = select(ModelRegistry).where(ModelRegistry.version == "1.0.0")

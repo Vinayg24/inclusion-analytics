@@ -175,8 +175,8 @@ class IsolationAndRBACAuditor:
                 dummy_ds_id = uuid.uuid4().hex
                 await session.execute(
                     text("""
-                        INSERT INTO datasets (id, tenant_id, filename, uploaded_by, status, row_count)
-                        VALUES (:id, :tid, 'tenant_b_private_payroll.csv', :uid, 'completed', 50)
+                        INSERT INTO datasets (id, tenant_id, filename, uploaded_by, status, row_count, data_provenance)
+                        VALUES (:id, :tid, 'tenant_b_private_payroll.csv', :uid, 'completed', 50, 'tenant_internal')
                     """),
                     {"id": dummy_ds_id, "tid": b_tenant_hex, "uid": uuid.uuid4().hex},
                 )

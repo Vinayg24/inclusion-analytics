@@ -32,19 +32,23 @@ jobs:
       - name: Initialize SQLite Demo DB for Integration & Privacy Checks
         working-directory: inclusion-analytics/backend
         run: |
+          (cd .. && PYTHONPATH="." python -m ml.src.train_platform && python -m ml.src.train_platform_promotion)
+          export PYTHONPATH=".:..:../.."
+          python -m ml.src.train_platform
+          python -m ml.src.train_platform_promotion
           python ../../scripts/reset_demo.py
           alembic stamp head
 
       - name: Run Privacy and Safety Suite
         working-directory: inclusion-analytics/backend
         run: |
-          export PYTHONPATH=".:../.."
+          export PYTHONPATH=".:..:../.."
           pytest tests/test_privacy_safety_suite.py -v
 
       - name: Run Full Backend Test Suite
         working-directory: inclusion-analytics/backend
         run: |
-          export PYTHONPATH=".:../.."
+          export PYTHONPATH=".:..:../.."
           pytest tests/ -q
 
   ml-tests:
