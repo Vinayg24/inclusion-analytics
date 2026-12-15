@@ -110,7 +110,7 @@
   "inclusion-analytics/frontend/src/app/audit-log/page.tsx": [
     {
       "rule": "anonymous (Misleading claim; data is pseudonymised)",
-      "line": 664,
+      "line": 669,
       "reason": "Fallback UI label for unauthenticated automated system events, not a workforce demographic data claim."
     }
   ],

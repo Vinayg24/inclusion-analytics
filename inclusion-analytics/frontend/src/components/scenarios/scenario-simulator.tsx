@@ -552,7 +552,7 @@ export function ScenarioSimulator({
                 <div className="flex flex-wrap items-center justify-center gap-6 pt-2 text-xs border-t border-border">
                   <div className="flex items-center gap-2">
                     <span className="h-0.5 w-5 bg-text-muted border-t-2 border-dashed border-text-muted" />
-                    <span className="text-text-muted">Baseline ("If Nothing Changes")</span>
+                    <span className="text-text-muted">Baseline (&quot;If Nothing Changes&quot;)</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <span className="h-1 w-5 bg-primary rounded-full" />

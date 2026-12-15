@@ -25,7 +25,7 @@ import {
   BenchmarkMetaResponse,
 } from "@/types/benchmark";
 
-export default function BenchmarksPage() {
+function BenchmarksContent() {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -309,7 +309,7 @@ export default function BenchmarksPage() {
                   <div>
                     <span className="font-bold">Institution Pay Gap Suppressed by Privacy Floor: </span>
                     <span>
-                      Your organization's pay gap is currently masked because one or more demographic subgroups do not
+                      Your organization&apos;s pay gap is currently masked because one or more demographic subgroups do not
                       meet the minimum privacy threshold (k &ge; 5). In accordance with differential privacy principles,
                       no false-precision proxy value is displayed.
                     </span>
@@ -473,5 +473,13 @@ export default function BenchmarksPage() {
         )}
       </AppShell>
     </ProtectedRoute>
+  );
+}
+
+export default function BenchmarksPage() {
+  return (
+    <React.Suspense fallback={<div className="p-8 text-sm text-text-muted">Loading benchmarks...</div>}>
+      <BenchmarksContent />
+    </React.Suspense>
   );
 }

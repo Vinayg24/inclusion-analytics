@@ -10,15 +10,25 @@ slowapi==0.1.9                 # rate limiting
 # Database
 # ───────────────────────────────────────────────
 sqlalchemy==2.0.30
+aiosqlite>=0.20.0               # async SQLite driver (local dev, demo, and test fixtures)
 asyncpg==0.29.0                # async PostgreSQL driver
 alembic==1.13.1
 psycopg2-binary==2.9.9         # used by alembic env.py for sync migrations
+APScheduler>=3.10.4            # idempotent monthly report scheduler
 
 # ───────────────────────────────────────────────
-# Data processing & analytics
+# Data processing, statistics & reporting
 # ───────────────────────────────────────────────
 pandas==2.2.2
+numpy>=1.26.0
+scipy>=1.14.0
+statsmodels>=0.14.0
 openpyxl==3.1.5                # .xlsx reading support
+matplotlib>=3.9.0
+pymupdf>=1.25.0                # accessible PDF report rendering
+python-docx>=1.1.0             # accessible DOCX report rendering
+PyYAML>=6.0
+prometheus-client>=0.20.0
 
 # ───────────────────────────────────────────────
 # Validation & settings
@@ -37,6 +47,7 @@ aioredis==2.0.1
 # Security
 # ───────────────────────────────────────────────
 passlib[bcrypt]==1.7.4
+bcrypt==4.3.0
 python-jose[cryptography]==3.3.0
 
 # ───────────────────────────────────────────────

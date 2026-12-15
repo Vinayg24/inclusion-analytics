@@ -61,7 +61,7 @@ function formatActionLabel(action: string): string {
     .replace(/\b\w/g, (c) => c.toUpperCase());
 }
 
-export default function AuditLogPage() {
+function AuditLogContent() {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -610,16 +610,21 @@ export default function AuditLogPage() {
           {/* Slide-over Detail Panel */}
           {selectedEvent && (
             <div
-              className="fixed inset-0 z-50 flex justify-end bg-black/50 backdrop-blur-sm transition-opacity"
-              onClick={() => setSelectedEvent(null)}
+              className="fixed inset-0 z-50 flex justify-end"
               role="dialog"
               aria-modal="true"
               aria-labelledby="detail-panel-title"
             >
+              <button
+                type="button"
+                tabIndex={-1}
+                aria-label="Close audit event details"
+                className="fixed inset-0 bg-black/50 backdrop-blur-sm transition-opacity cursor-default"
+                onClick={() => setSelectedEvent(null)}
+              />
               <div
                 ref={detailPanelRef}
-                className="w-full max-w-lg bg-surface border-l border-border h-full shadow-2xl flex flex-col p-6 overflow-y-auto"
-                onClick={(e) => e.stopPropagation()}
+                className="relative z-10 w-full max-w-lg bg-surface border-l border-border h-full shadow-2xl flex flex-col p-6 overflow-y-auto"
               >
                 {/* Header */}
                 <div className="flex items-center justify-between pb-4 border-b border-border">
@@ -751,15 +756,20 @@ export default function AuditLogPage() {
           {/* Export Confirmation Dialog */}
           {showExportModal && (
             <div
-              className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4"
+              className="fixed inset-0 z-50 flex items-center justify-center p-4"
               role="dialog"
               aria-modal="true"
               aria-labelledby="export-modal-title"
-              onClick={() => setShowExportModal(false)}
             >
+              <button
+                type="button"
+                tabIndex={-1}
+                aria-label="Close export confirmation dialog"
+                className="fixed inset-0 bg-black/60 backdrop-blur-sm cursor-default"
+                onClick={() => setShowExportModal(false)}
+              />
               <div
-                className="w-full max-w-md rounded-xl border border-border bg-surface p-6 shadow-2xl flex flex-col gap-4"
-                onClick={(e) => e.stopPropagation()}
+                className="relative z-10 w-full max-w-md rounded-xl border border-border bg-surface p-6 shadow-2xl flex flex-col gap-4"
               >
                 <div className="flex items-center gap-3 text-primary">
                   <Download className="h-6 w-6" aria-hidden="true" />
@@ -817,5 +827,13 @@ export default function AuditLogPage() {
         </div>
       </AppShell>
     </ProtectedRoute>
+  );
+}
+
+export default function AuditLogPage() {
+  return (
+    <React.Suspense fallback={<div className="p-8 text-sm text-text-muted">Loading audit log...</div>}>
+      <AuditLogContent />
+    </React.Suspense>
   );
 }

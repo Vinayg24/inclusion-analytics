@@ -26,15 +26,23 @@ jobs:
           pip install -r inclusion-analytics/backend/requirements.txt
           pip install -r ml/requirements.txt pytest-asyncio pytest-timeout
 
-      - name: Run Privacy and Safety Suite
+      - name: Initialize SQLite Demo DB for Integration & Privacy Checks
+        working-directory: inclusion-analytics/backend
         run: |
-          export PYTHONPATH="inclusion-analytics/backend:."
-          pytest inclusion-analytics/backend/tests/test_privacy_safety_suite.py -v
+          alembic upgrade head
+          python ../../scripts/reset_demo.py
+
+      - name: Run Privacy and Safety Suite
+        working-directory: inclusion-analytics/backend
+        run: |
+          export PYTHONPATH=".:../.."
+          pytest tests/test_privacy_safety_suite.py -v
 
       - name: Run Full Backend Test Suite
+        working-directory: inclusion-analytics/backend
         run: |
-          export PYTHONPATH="inclusion-analytics/backend:."
-          pytest inclusion-analytics/backend/tests/ -v
+          export PYTHONPATH=".:../.."
+          pytest tests/ -q
 
   ml-tests:
     name: ML Integrity, Regression & Fairness Audit
@@ -53,6 +61,12 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r ml/requirements.txt
+
+      - name: Generate Synthetic Benchmark & Train Platform Models
+        run: |
+          export PYTHONPATH="."
+          python -m ml.src.train_platform
+          python -m ml.src.train_platform_promotion
 
       - name: Run ML Regression & Integrity Suite
         run: |
@@ -85,13 +99,23 @@ jobs:
 
       - name: Verify No Raw or Processed Data Committed to Git
         run: |
-          TRACKED_RAW=$(git ls-files "data/raw/*" "data/processed/*" "inclusion-analytics/data/raw/*" "inclusion-analytics/data/processed/*" "*.csv")
+          TRACKED_RAW=$(git ls-files "data/raw/*" "data/processed/*" "inclusion-analytics/data/raw/*" "inclusion-analytics/data/processed/*" "ml/data/*" "*.csv" | grep -v "^inclusion-analytics/backend/tests/fixtures/" || true)
           if [ -n "$TRACKED_RAW" ]; then
             echo "ERROR: Raw data files tracked by git:"
             echo "$TRACKED_RAW"
             exit 1
           fi
           echo "PASS: Zero raw or processed dataset files are tracked by git."
+
+      - name: Seed CI SQLite DB & Train Platform Models for Audits
+        run: |
+          export PYTHONPATH="inclusion-analytics/backend:."
+          python -m ml.src.train_platform
+          python -m ml.src.train_platform_promotion
+          cd inclusion-analytics/backend
+          alembic upgrade head
+          cd ../..
+          python scripts/reset_demo.py
 
       - name: Step 5 - Privacy Proof Audit (R1, R4, R5)
         run: python scripts/audit/audit_privacy.py
@@ -204,6 +228,16 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r inclusion-analytics/backend/requirements.txt
           pip install -r ml/requirements.txt httpx pytest-asyncio
+
+      - name: Seed CI SQLite DB & Train Models for Load Benchmark
+        run: |
+          export PYTHONPATH="inclusion-analytics/backend:."
+          python -m ml.src.train_platform
+          python -m ml.src.train_platform_promotion
+          cd inclusion-analytics/backend
+          alembic upgrade head
+          cd ../..
+          python scripts/reset_demo.py
 
       - name: Execute High-Concurrency Load & SLA Benchmark
         run: |

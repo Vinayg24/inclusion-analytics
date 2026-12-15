@@ -87,7 +87,7 @@ export function BenchmarkCard({ comparison, isLoading = false }: BenchmarkCardPr
         </div>
 
         <p className="text-xs text-muted-foreground line-clamp-2">
-          Compares your organization's median pay gap against official UK statutory employer distributions.
+          Compares your organization&apos;s median pay gap against official UK statutory employer distributions.
         </p>
       </div>
 

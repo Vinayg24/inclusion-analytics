@@ -88,15 +88,20 @@ export function ExportModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="export-dialog-title"
-      onClick={onClose}
     >
+      <button
+        type="button"
+        tabIndex={-1}
+        aria-label="Close export modal"
+        className="fixed inset-0 bg-black/60 backdrop-blur-sm cursor-default"
+        onClick={onClose}
+      />
       <div
-        className="w-full max-w-md rounded-xl border border-border bg-surface p-6 shadow-2xl flex flex-col gap-4 text-text-main"
-        onClick={(e) => e.stopPropagation()}
+        className="relative z-10 w-full max-w-md rounded-xl border border-border bg-surface p-6 shadow-2xl flex flex-col gap-4 text-text-main"
       >
         {/* Header */}
         <div className="flex items-center justify-between pb-2 border-b border-border">

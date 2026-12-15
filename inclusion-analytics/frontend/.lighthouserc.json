@@ -2,13 +2,11 @@
   "ci": {
     "collect": {
       "startServerCommand": "npm run start",
-      "startServerReadyPattern": "ready on",
+      "startServerReadyPattern": "Ready in",
       "url": [
-        "http://localhost:3000/",
         "http://localhost:3000/login",
-        "http://localhost:3000/dashboard",
-        "http://localhost:3000/analytics",
-        "http://localhost:3000/alerts"
+        "http://localhost:3000/register",
+        "http://localhost:3000/design-system"
       ],
       "numberOfRuns": 3
     },

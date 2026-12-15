@@ -15,6 +15,7 @@ export const badgeVariants = cva(
         danger: "bg-danger-soft text-danger border border-danger/30 font-semibold",
         // Highlight variant: Yellow background with deep blue text. Never yellow text on light.
         highlight: "bg-accent text-accent-foreground border border-border/40 font-semibold",
+        outline: "bg-transparent border border-border text-text-main",
       },
       size: {
         sm: "px-2 py-0.2 text-[10px]",
