@@ -1,5 +1,5 @@
 # Inclusion Analytics ML Package Dependencies
-scikit-learn>=1.6.0,<1.8.0
+scikit-learn>=1.10.0,<1.11.0
 xgboost>=3.0.0
 pandas>=2.0.0,<3.0.0
 numpy>=1.26.0
