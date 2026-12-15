@@ -11,7 +11,7 @@ slowapi>=0.1.9                 # rate limiting
 # ───────────────────────────────────────────────
 sqlalchemy[asyncio]>=2.0.35
 aiosqlite>=0.20.0               # async SQLite driver (local dev, demo, and test fixtures)
-asyncpg>=0.29.0                # async PostgreSQL driver
+asyncpg>=0.32.0                # async PostgreSQL driver
 alembic>=1.13.1
 psycopg2-binary>=2.9.9         # used by alembic env.py for sync migrations
 APScheduler>=3.10.4            # idempotent monthly report scheduler
