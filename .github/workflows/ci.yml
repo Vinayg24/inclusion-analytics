@@ -119,6 +119,7 @@ jobs:
 
       - name: Seed CI SQLite DB & Train Platform Models for Audits
         run: |
+          (cd inclusion-analytics && PYTHONPATH="." python -m ml.src.train_platform && python -m ml.src.train_platform_promotion)
           export PYTHONPATH="inclusion-analytics/backend:."
           python -m ml.src.train_platform
           python -m ml.src.train_platform_promotion
