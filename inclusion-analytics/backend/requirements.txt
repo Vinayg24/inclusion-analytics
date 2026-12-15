@@ -9,7 +9,7 @@ slowapi>=0.1.9                 # rate limiting
 # ───────────────────────────────────────────────
 # Database
 # ───────────────────────────────────────────────
-sqlalchemy>=2.0.35
+sqlalchemy[asyncio]>=2.0.35
 aiosqlite>=0.20.0               # async SQLite driver (local dev, demo, and test fixtures)
 asyncpg>=0.29.0                # async PostgreSQL driver
 alembic>=1.13.1
