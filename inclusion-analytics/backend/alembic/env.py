@@ -30,14 +30,10 @@ target_metadata = Base.metadata
 def _get_sync_url() -> str:
     """
     Derive the synchronous DSN from settings or DATABASE_URL envvar.
-    Replaces async drivers with sync equivalents for Alembic.
+    Replaces async drivers with sync equivalents and resolves relative SQLite paths.
     """
     from app.config import get_settings
-    settings = get_settings()
-    url = settings.database_url
-    if "sqlite+aiosqlite" in url:
-        return url.replace("sqlite+aiosqlite://", "sqlite://")
-    return url.replace("postgresql+asyncpg://", "postgresql+psycopg2://")
+    return get_settings().sync_database_url
 
 
 def run_migrations_offline() -> None:

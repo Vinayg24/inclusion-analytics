@@ -209,11 +209,18 @@ def run_training_pipeline(
     print(f"  ✓ Raw model Brier score on validation: {cal_assess['brier_score']:.4f}")
 
     # Probability calibrator (Isotonic / Sigmoid)
-    calibrated_model = CalibratedClassifierCV(
-        estimator=best_pipeline,
-        method="sigmoid",
-        cv="prefit",
-    )
+    try:
+        from sklearn.frozen import FrozenEstimator
+        calibrated_model = CalibratedClassifierCV(
+            estimator=FrozenEstimator(best_pipeline),
+            method="sigmoid",
+        )
+    except ImportError:
+        calibrated_model = CalibratedClassifierCV(
+            estimator=best_pipeline,
+            method="sigmoid",
+            cv="prefit",
+        )
     calibrated_model.fit(X_val, y_val)
     val_cal_probs = calibrated_model.predict_proba(X_val)[:, 1]
     cal_assess_after = compute_calibration_assessment(y_val, val_cal_probs)

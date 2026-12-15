@@ -10,6 +10,9 @@ jobs:
   backend-tests:
     name: Backend Test Suite & Privacy Guardrails
     runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: sqlite+aiosqlite:///./inclusion.db
+      ENVIRONMENT: development
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
@@ -81,6 +84,9 @@ jobs:
   audit-verification:
     name: Independent QA, Security & Privacy Audit
     runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: sqlite+aiosqlite:///./inclusion.db
+      ENVIRONMENT: development
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
@@ -213,6 +219,9 @@ jobs:
   performance-smoke-test:
     name: Load Benchmark & Chaos Fault-Tolerance Verification
     runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: sqlite+aiosqlite:///./inclusion.db
+      ENVIRONMENT: development
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
