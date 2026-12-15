@@ -86,7 +86,7 @@ def prepare_dataset(
     if target_col not in df_copy.columns:
         raise KeyError(f"Target column '{target_col}' not found in DataFrame.")
 
-    if df_copy[target_col].dtype == object:
+    if pd.api.types.is_string_dtype(df_copy[target_col]) or df_copy[target_col].dtype == object:
         y = (df_copy[target_col].str.strip().str.lower() == "yes").astype(int)
     else:
         y = df_copy[target_col].astype(int)
